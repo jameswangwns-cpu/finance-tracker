@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="ph-fill ph-wallet"></i>
+                <span>FinanceFlow</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-tab="dashboard">
+                    <i class="ph ph-squares-four"></i>
+                    <span>Overview</span>
+                </li>
+                <li data-tab="transactions">
+                    <i class="ph ph-list-dashes"></i>
+                    <span>Transactions</span>
+                </li>
+                <li data-tab="analytics">
+                    <i class="ph ph-chart-pie-slice"></i>
+                    <span>Analytics</span>
+                </li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <section id="dashboard" class="view active">
+                <header>
+                    <h1>Dashboard</h1>
+                    <button class="btn-primary" id="add-transaction-btn">
+                        <i class="ph ph-plus"></i> Add Transaction
+                    </button>
+                </header>
+
+                <div class="summary-cards">
+                    <div class="card balance">
+                        <h3>Total Balance</h3>
+                        <p class="amount" id="total-balance">$0.00</p>
+                    </div>
+                    <div class="card income">
+                        <div class="card-icon"><i class="ph ph-arrow-down-left"></i></div>
+                        <div>
+                            <h3>Income</h3>
+                            <p class="amount" id="total-income">$0.00</p>
+                        </div>
+                    </div>
+                    <div class="card expense">
+                        <div class="card-icon"><i class="ph ph-arrow-up-right"></i></div>
+                        <div>
+                            <h3>Expenses</h3>
+                            <p class="amount" id="total-expense">$0.00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-transactions">
+                    <h2>Recent Transactions</h2>
+                    <div class="transaction-list" id="recent-list">
+                        <!-- Transactions will be injected here -->
+                        <div class="empty-state">No transactions yet.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transactions View -->
+            <section id="transactions" class="view">
+                <header>
+                    <h1>Transactions</h1>
+                    <div class="filters">
+                        <select id="filter-type">
+                            <option value="all">All Types</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                        <button class="btn-primary" id="add-transaction-btn-2">
+                            <i class="ph ph-plus"></i> Add
+                        </button>
+                    </div>
+                </header>
+                <div class="transaction-list" id="full-list">
+                    <!-- Transactions will be injected here -->
+                </div>
+            </section>
+
+            <!-- Analytics View -->
+            <section id="analytics" class="view">
+                <header>
+                    <h1>Analytics</h1>
+                </header>
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3>Income vs Expenses</h3>
+                        <canvas id="incomeExpenseChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Expense Breakdown</h3>
+                        <canvas id="expenseBreakdownChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Monthly Trend</h3>
+                        <canvas id="monthlyTrendChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Income Breakdown</h3>
+                        <canvas id="incomeBreakdownChart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="transaction-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title">Add Transaction</h2>
+                <button class="close-modal"><i class="ph ph-x"></i></button>
+            </div>
+            <form id="transaction-form">
+                <input type="hidden" id="t-id">
+                <div class="form-group">
+                    <label>Type</label>
+                    <div class="type-selector">
+                        <label class="radio-label">
+                            <input type="radio" name="type" value="income" checked>
+                            <span class="radio-btn">Income</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="type" value="expense">
+                            <span class="radio-btn">Expense</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="t-amount">Amount</label>
+                    <input type="number" id="t-amount" step="0.01" required placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label for="t-category">Category</label>
+                    <select id="t-category" required>
+                        <!-- Options populated by JS -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="t-date">Date</label>
+                    <input type="date" id="t-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="t-desc">Description</label>
+                    <input type="text" id="t-desc" placeholder="What was this for?">
+                </div>
+                <button type="submit" class="btn-primary full-width">Save Transaction</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
